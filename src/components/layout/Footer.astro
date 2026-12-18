@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-neutral-200 dark:border-neutral-800/80 bg-white dark:bg-neutral-900/60 transition-colors duration-200">
   <div class="container max-w-[960px] px-5 sm:px-8 py-10 sm:py-12">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-6 lg:gap-8">
 
       <!-- Brand Column -->
       <div class="sm:col-span-2 lg:col-span-1 space-y-3">
@@ -78,12 +78,12 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
-      <!-- Information & More Column -->
+      <!-- Sheets & Docs Column -->
       <div>
         <h3 class="font-display font-semibold text-xs uppercase tracking-wider text-neutral-900 dark:text-white mb-3">
           Sheets &amp; Docs
         </h3>
-        <ul class="space-y-1.5 mb-5">
+        <ul class="space-y-1.5">
           {otherTools.map((tool) => (
             <li>
               <a
@@ -95,8 +95,11 @@ const year = new Date().getFullYear();
             </li>
           ))}
         </ul>
+      </div>
 
-        <h3 class="font-display font-semibold text-xs uppercase tracking-wider text-neutral-900 dark:text-white mb-2.5">
+      <!-- Information Column -->
+      <div>
+        <h3 class="font-display font-semibold text-xs uppercase tracking-wider text-neutral-900 dark:text-white mb-3">
           Information
         </h3>
         <ul class="space-y-1.5">
