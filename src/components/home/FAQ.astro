@@ -30,11 +30,12 @@ const faqs = [
 ];
 ---
 
-<section id="faq" class="section-padding scroll-mt-14">
+<section id="faq" class="py-14 sm:py-20 scroll-mt-14">
   <div class="container max-w-[960px] px-5 sm:px-8">
-    <div class="text-center max-w-xl mx-auto mb-6 sm:mb-8">
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-xs font-medium text-neutral-600 dark:text-neutral-300 mb-2">
-        Help & Questions
+    <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-300 border border-brand-500/20 text-xs font-semibold mb-3">
+        <i class="fa-regular fa-circle-question text-[11px]" aria-hidden="true"></i>
+        <span>Help &amp; Questions</span>
       </div>
       <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white">
         Frequently Asked Questions
@@ -49,13 +50,8 @@ const faqs = [
         <details class="group p-3.5 sm:p-4 rounded-xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-neutral-900/90 transition-colors shadow-2xs open:border-brand-400 dark:open:border-brand-700" open={idx === 0}>
           <summary class="flex items-center justify-between gap-3 cursor-pointer list-none select-none font-display font-semibold text-sm sm:text-base text-neutral-900 dark:text-neutral-100 group-open:text-brand-600 dark:group-open:text-brand-400 transition-colors">
             <span>{q}</span>
-            <span class="w-6 h-6 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-500 group-open:bg-brand-50 dark:group-open:bg-brand-950 group-open:text-brand-600 transition-all flex-shrink-0">
-              <svg
-                class="w-3.5 h-3.5 transition-transform duration-150 group-open:rotate-180"
-                fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
+            <span class="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-500 group-open:bg-brand-50 dark:group-open:bg-brand-950 group-open:text-brand-600 transition-all flex-shrink-0" aria-hidden="true">
+              <i class="fa-solid fa-chevron-down text-[11px] transition-transform duration-150 group-open:rotate-180"></i>
             </span>
           </summary>
           <div class="mt-2.5 pt-2 border-t border-neutral-100 dark:border-neutral-800/60 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal">
