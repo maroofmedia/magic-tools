@@ -43,7 +43,7 @@ const features = [
 ---
 
 <section id="privacy" class="py-14 sm:py-20 border-y border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/60 dark:bg-neutral-900/40 scroll-mt-14">
-  <div class="container max-w-5xl">
+  <div class="container max-w-[960px] px-5 sm:px-8">
     <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
       <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
         <i class="fa-solid fa-shield-halved text-[11px]" aria-hidden="true"></i>
@@ -75,28 +75,18 @@ const features = [
     </div>
 
     <!-- Verification / Transparency Callout -->
-    <div class="mt-8 sm:mt-10 p-4 sm:p-5 rounded-2xl bg-white/90 dark:bg-neutral-900/90 border border-neutral-200/90 dark:border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="flex items-start gap-3.5">
-        <div class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 dark:bg-brand-500/20 dark:text-brand-400 flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">
-          <i class="fa-solid fa-terminal text-sm"></i>
-        </div>
-        <div>
-          <h3 class="font-display font-semibold text-sm text-neutral-900 dark:text-white">
-            Verify it yourself in 5 seconds
-          </h3>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">
-            Open your browser’s <span class="font-mono text-neutral-700 dark:text-neutral-300">DevTools → Network</span> tab while converting or compressing a file—you will see zero file data leaves your browser.
-          </p>
-        </div>
+    <div class="mt-8 sm:mt-10 p-4 sm:p-5 rounded-2xl bg-white/90 dark:bg-neutral-900/90 border border-neutral-200/90 dark:border-neutral-800 flex items-start gap-3.5">
+      <div class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 dark:bg-brand-500/20 dark:text-brand-400 flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">
+        <i class="fa-solid fa-terminal text-sm"></i>
       </div>
-
-      <a
-        href="/privacy"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-100 hover:bg-neutral-200/80 dark:bg-neutral-800 dark:hover:bg-neutral-700/80 text-neutral-800 dark:text-neutral-200 transition-colors flex-shrink-0"
-      >
-        <span>Privacy details</span>
-        <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
-      </a>
+      <div>
+        <h3 class="font-display font-semibold text-sm text-neutral-900 dark:text-white">
+          Verify it yourself in 5 seconds
+        </h3>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">
+          Open your browser’s <span class="font-mono text-neutral-700 dark:text-neutral-300">DevTools → Network</span> tab while converting or compressing a file—you will see zero file data leaves your browser.
+        </p>
+      </div>
     </div>
   </div>
 </section>

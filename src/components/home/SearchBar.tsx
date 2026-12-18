@@ -15,6 +15,7 @@ export default function SearchBar() {
   const [activeIdx, setActiveIdx] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const search = debounce((q: string) => {
     if (!q.trim()) {
@@ -56,6 +57,17 @@ export default function SearchBar() {
     return () => window.removeEventListener('keydown', onGlobalKey);
   }, []);
 
+  // Close dropdown only when clicking outside the search container
+  useEffect(() => {
+    function onPointerDown(e: PointerEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, []);
+
   function handleKeyDown(e: KeyboardEvent) {
     if (!isOpen) return;
     if (e.key === 'ArrowDown') {
@@ -73,7 +85,7 @@ export default function SearchBar() {
   }
 
   return (
-    <div class="relative w-full max-w-2xl mx-auto" role="search">
+    <div ref={containerRef} class="relative w-full max-w-2xl mx-auto" role="search">
       <div class="relative flex items-center">
         {/* Search icon */}
         <div class="absolute left-4 text-neutral-400 pointer-events-none flex items-center">
@@ -82,13 +94,12 @@ export default function SearchBar() {
 
         <input
           ref={inputRef}
-          type="search"
+          type="text"
           id="tool-search"
           value={query}
           onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
           onKeyDown={handleKeyDown}
           onFocus={() => query.trim() && setIsOpen(true)}
-          onBlur={() => setTimeout(() => setIsOpen(false), 200)}
           placeholder="Search tools..."
           autocomplete="off"
           aria-label="Search tools"
@@ -124,7 +135,7 @@ export default function SearchBar() {
           id="search-results"
           role="listbox"
           aria-label="Search results"
-          class="absolute top-full left-0 right-0 mt-1.5 bg-white/95 dark:bg-neutral-900/95 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-xl glass overflow-hidden z-50 animate-scale-in max-h-80 overflow-y-auto"
+          class="absolute top-full left-0 right-0 mt-1.5 text-left bg-white/95 dark:bg-neutral-900/95 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-xl glass overflow-hidden z-50 animate-scale-in max-h-80 overflow-y-auto"
         >
           {results.length === 0 ? (
             <li class="px-4 py-6 text-center text-neutral-500 dark:text-neutral-400 text-xs">
