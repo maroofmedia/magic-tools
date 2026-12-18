@@ -15,7 +15,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Securely remove EXIF data, GPS location, camera settings, timestamps, and personal metadata from your photos 100% locally on your device. Zero quality loss, no server uploads, supporting all image formats.',
     category: 'image',
-    icon: '🛡️',
+    icon: 'fa-solid fa-shield-halved',
     acceptedTypes: [
       'image/jpeg',
       'image/png',
@@ -58,7 +58,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Shrink single or multiple JPEG, PNG, or WebP images in seconds. Pick your target size and save storage easily.',
     category: 'image',
-    icon: '🗜️',
+    icon: 'fa-solid fa-compress',
     acceptedTypes: ['image/jpeg', 'image/png', 'image/webp'],
     acceptedExtensions: ['.jpg', '.jpeg', '.png', '.webp'],
     multiFile: true,
@@ -75,7 +75,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Convert JPG images into high quality PNG files instantly.',
     category: 'image',
-    icon: '🖼️',
+    icon: 'fa-solid fa-right-left',
     acceptedTypes: ['image/jpeg'],
     acceptedExtensions: ['.jpg', '.jpeg'],
     multiFile: false,
@@ -91,7 +91,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Convert PNG images to JPG format and adjust quality to save storage space.',
     category: 'image',
-    icon: '🔄',
+    icon: 'fa-solid fa-image',
     acceptedTypes: ['image/png'],
     acceptedExtensions: ['.png'],
     multiFile: false,
@@ -106,7 +106,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'WebP images are smaller and faster to load. Convert your JPG, PNG, or GIF files to WebP easily.',
     category: 'image',
-    icon: '⚡',
+    icon: 'fa-solid fa-bolt',
     acceptedTypes: ['image/jpeg', 'image/png', 'image/gif'],
     acceptedExtensions: ['.jpg', '.jpeg', '.png', '.gif'],
     multiFile: false,
@@ -122,7 +122,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Convert WebP images back to PNG format so they can be opened in any photo viewer or editor.',
     category: 'image',
-    icon: '📷',
+    icon: 'fa-solid fa-images',
     acceptedTypes: ['image/webp'],
     acceptedExtensions: ['.webp'],
     multiFile: false,
@@ -137,7 +137,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Convert WebP files to JPG photos for easy sharing and broad device compatibility.',
     category: 'image',
-    icon: '🔃',
+    icon: 'fa-solid fa-photo-film',
     acceptedTypes: ['image/webp'],
     acceptedExtensions: ['.webp'],
     multiFile: false,
@@ -152,7 +152,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'AVIF offers very small file sizes with crisp image quality. Convert your photos to AVIF easily.',
     category: 'image',
-    icon: '🚀',
+    icon: 'fa-solid fa-wand-magic-sparkles',
     acceptedTypes: ['image/jpeg', 'image/png', 'image/webp'],
     acceptedExtensions: ['.jpg', '.jpeg', '.png', '.webp'],
     multiFile: false,
@@ -167,7 +167,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Combine multiple photos into a single, organized PDF document ready for printing or sharing.',
     category: 'image',
-    icon: '📄',
+    icon: 'fa-solid fa-file-image',
     acceptedTypes: ['image/jpeg', 'image/png', 'image/webp'],
     acceptedExtensions: ['.jpg', '.jpeg', '.png', '.webp'],
     multiFile: true,
@@ -187,7 +187,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Add multiple PDF documents and combine them into a single file. You can rearrange the order before merging.',
     category: 'pdf',
-    icon: '📋',
+    icon: 'fa-solid fa-layer-group',
     acceptedTypes: ['application/pdf'],
     acceptedExtensions: ['.pdf'],
     multiFile: true,
@@ -204,7 +204,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Extract individual pages or divide your PDF file into separate documents with ease.',
     category: 'pdf',
-    icon: '✂️',
+    icon: 'fa-solid fa-scissors',
     acceptedTypes: ['application/pdf'],
     acceptedExtensions: ['.pdf'],
     multiFile: false,
@@ -220,7 +220,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Make your PDF files smaller so they are easier to send via email or upload to websites.',
     category: 'pdf',
-    icon: '🗜️',
+    icon: 'fa-solid fa-file-zipper',
     acceptedTypes: ['application/pdf'],
     acceptedExtensions: ['.pdf'],
     multiFile: false,
@@ -235,7 +235,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Create blank pages of standard paper sizes (A4, A5, Letter) or custom dimensions. Visually arrange, resize, rotate, and crop photos or identity cards (front & back), and export to high-resolution 300 DPI PDF, PNG, or JPEG — 100% locally and privately on your device.',
     category: 'pdf',
-    icon: '📐',
+    icon: 'fa-solid fa-pen-ruler',
     acceptedTypes: [
       'image/jpeg',
       'image/png',
@@ -258,7 +258,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Turn every page of your PDF into clear photos. Download individual pages or all pages together.',
     category: 'pdf',
-    icon: '🖼️',
+    icon: 'fa-solid fa-file-export',
     acceptedTypes: ['application/pdf'],
     acceptedExtensions: ['.pdf'],
     multiFile: false,
@@ -276,7 +276,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Open, view, and edit Excel (.xlsx, .xls), CSV, TSV, and Google Sheets exports (.ods) directly in your browser. Features cell inline editing, change tracking with individual revert, global undo/redo, formula bar, multi-sheet tabs, and instant export—100% locally on-device.',
     category: 'spreadsheet',
-    icon: '📊',
+    icon: 'fa-solid fa-table',
     acceptedTypes: [
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       'application/vnd.ms-excel',
@@ -302,7 +302,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Write, edit, and preview Markdown in real-time. Features split-screen desktop mode, mobile-friendly tabs, formatting toolbar, synchronized scrolling, live statistics, and instant export to .md — 100% locally on your device.',
     category: 'document',
-    icon: '📝',
+    icon: 'fa-brands fa-markdown',
     acceptedTypes: [
       'text/markdown',
       'text/plain',
@@ -322,7 +322,7 @@ export const TOOLS: ToolConfig[] = [
     longDescription:
       'Accurately count words, characters (with and without spaces), sentences, paragraphs, and reading time in real-time. Features undo/redo history, case converters, file upload, and text export — 100% private and on-device.',
     category: 'document',
-    icon: '📊',
+    icon: 'fa-solid fa-align-left',
     acceptedTypes: [
       'text/plain',
       'text/markdown',
@@ -357,25 +357,25 @@ export const CATEGORIES: { id: ToolCategory; label: string; icon: string; descri
   {
     id: 'image',
     label: 'Image Tools',
-    icon: '🖼️',
+    icon: 'fa-solid fa-images',
     description: 'Compress and convert your photos easily.',
   },
   {
     id: 'pdf',
     label: 'PDF Tools',
-    icon: '📄',
+    icon: 'fa-solid fa-file-pdf',
     description: 'Merge, split, compress, and convert PDF documents.',
   },
   {
     id: 'spreadsheet',
     label: 'Spreadsheet Tools',
-    icon: '📊',
+    icon: 'fa-solid fa-table',
     description: 'View, edit, track changes, and convert Excel, CSV, and sheets.',
   },
   {
     id: 'document',
     label: 'Document & Text Tools',
-    icon: '📝',
+    icon: 'fa-solid fa-file-lines',
     description: 'Write, preview, convert, and format Markdown and text documents.',
   },
 ];

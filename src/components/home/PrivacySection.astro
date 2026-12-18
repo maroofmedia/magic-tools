@@ -1,49 +1,102 @@
 ---
 /**
- * PrivacySection.astro — Clean, professional privacy assurance
+ * PrivacySection.astro — Detailed privacy, security, and client-side architecture section
  */
 const features = [
   {
-    icon: '🔒',
+    icon: 'fa-solid fa-lock',
+    badgeClass: 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 ring-1 ring-emerald-500/15',
     title: 'Zero Server Uploads',
-    desc: 'All file processing runs locally in your web browser. Your files never leave your device.',
+    desc: 'Your files never leave your computer or phone. There is no backend file server, no cloud storage bucket, and no temporary upload folder.',
   },
   {
-    icon: '⚡',
-    title: 'Instant Execution',
-    desc: 'No upload or download delays. Files are processed immediately at native device speed.',
+    icon: 'fa-solid fa-microchip',
+    badgeClass: 'bg-indigo-500/10 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400 ring-1 ring-indigo-500/15',
+    title: '100% In-Browser Processing',
+    desc: 'Every conversion, compression, and PDF edit runs locally using WebAssembly and native browser APIs directly inside your active tab.',
   },
   {
-    icon: '🛡️',
+    icon: 'fa-solid fa-bolt',
+    badgeClass: 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 ring-1 ring-amber-500/15',
+    title: 'Instant Native Speed',
+    desc: 'Skip slow upload and download queues. Large images, spreadsheets, and multi-page PDFs are processed at your device’s native speed.',
+  },
+  {
+    icon: 'fa-solid fa-user-shield',
+    badgeClass: 'bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400 ring-1 ring-purple-500/15',
     title: 'No Accounts or Tracking',
-    desc: 'Completely free to use with no account required, no cookies, and no data collection.',
+    desc: 'Use every tool freely with no sign-up, no email wall, no tracking cookies, no analytics profiling, and no watermarks on your output.',
+  },
+  {
+    icon: 'fa-solid fa-plane',
+    badgeClass: 'bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400 ring-1 ring-sky-500/15',
+    title: 'Works Offline',
+    desc: 'Once the page is loaded in your browser, you can disconnect from Wi-Fi or mobile data and continue editing sensitive documents safely.',
+  },
+  {
+    icon: 'fa-solid fa-trash-can',
+    badgeClass: 'bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 ring-1 ring-rose-500/15',
+    title: 'Ephemeral Memory Only',
+    desc: 'Input and output files exist only in temporary browser memory. Refreshing or closing the tab immediately clears everything.',
   },
 ];
 ---
 
-<section id="privacy" class="py-10 sm:py-14 border-y border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/50 dark:bg-neutral-900/40 scroll-mt-14">
-  <div class="container max-w-4xl">
-    <div class="text-center mb-8">
-      <h2 class="font-display text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white">
-        Built for privacy and speed
+<section id="privacy" class="py-14 sm:py-20 border-y border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/60 dark:bg-neutral-900/40 scroll-mt-14">
+  <div class="container max-w-5xl">
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+        <i class="fa-solid fa-shield-halved text-[11px]" aria-hidden="true"></i>
+        <span>Privacy-First Architecture</span>
+      </div>
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight">
+        Your files never leave your device
       </h2>
-      <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1 max-w-lg mx-auto">
-        Unlike traditional online file converters that upload documents to remote servers, Magic Tools operates 100% on your machine.
+      <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
+        Traditional online converters upload your private documents to remote servers. Magic Tools runs the entire processing engine locally inside your browser—ideal for contracts, IDs, financial sheets, and personal photos.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       {features.map((f) => (
-        <div class="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800">
-          <span class="text-xl mb-2 block">{f.icon}</span>
-          <h3 class="font-display font-semibold text-sm text-neutral-900 dark:text-white mb-1">
+        <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-2xs hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors">
+          <div class={`w-10 h-10 rounded-xl ${f.badgeClass} flex items-center justify-center mb-4`} aria-hidden="true">
+            <i class={`${f.icon} text-base`}></i>
+          </div>
+          <h3 class="font-display font-bold text-sm sm:text-base text-neutral-900 dark:text-white mb-1.5">
             {f.title}
           </h3>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+          <p class="text-xs sm:text-[13px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
             {f.desc}
           </p>
         </div>
       ))}
+    </div>
+
+    <!-- Verification / Transparency Callout -->
+    <div class="mt-8 sm:mt-10 p-4 sm:p-5 rounded-2xl bg-white/90 dark:bg-neutral-900/90 border border-neutral-200/90 dark:border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 dark:bg-brand-500/20 dark:text-brand-400 flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">
+          <i class="fa-solid fa-terminal text-sm"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold text-sm text-neutral-900 dark:text-white">
+            Verify it yourself in 5 seconds
+          </h3>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">
+            Open your browser’s <span class="font-mono text-neutral-700 dark:text-neutral-300">DevTools → Network</span> tab while converting or compressing a file—you will see zero file data leaves your browser.
+          </p>
+        </div>
+      </div>
+
+      <a
+        href="/privacy"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-100 hover:bg-neutral-200/80 dark:bg-neutral-800 dark:hover:bg-neutral-700/80 text-neutral-800 dark:text-neutral-200 transition-colors flex-shrink-0"
+      >
+        <span>Privacy details</span>
+        <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
 </section>

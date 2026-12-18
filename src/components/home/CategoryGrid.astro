@@ -1,94 +1,76 @@
 ---
 /**
- * CategoryGrid.astro — Clean, elegant tool grid by category
+ * CategoryGrid.astro — Clean, structured tool grid by category with FontAwesome section badges
  */
 import ToolCard from './ToolCard.astro';
 import { TOOLS } from '@/utils/tools-config';
 
-const imageTools = TOOLS.filter((t) => t.category === 'image');
-const pdfTools = TOOLS.filter((t) => t.category === 'pdf');
-const spreadsheetTools = TOOLS.filter((t) => t.category === 'spreadsheet');
-const documentTools = TOOLS.filter((t) => t.category === 'document');
+const sections = [
+  {
+    id: 'image',
+    title: 'Image Tools',
+    subtitle: 'Compress, convert, and strip metadata from photos',
+    icon: 'fa-solid fa-images',
+    iconClass: 'bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400',
+    tools: TOOLS.filter((t) => t.category === 'image'),
+  },
+  {
+    id: 'pdf',
+    title: 'PDF Tools',
+    subtitle: 'Merge, split, compress, and design PDF documents',
+    icon: 'fa-solid fa-file-pdf',
+    iconClass: 'bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400',
+    tools: TOOLS.filter((t) => t.category === 'pdf'),
+  },
+  {
+    id: 'spreadsheet',
+    title: 'Spreadsheet Tools',
+    subtitle: 'View, edit, track changes, and convert Excel, CSV & TSV files',
+    icon: 'fa-solid fa-table',
+    iconClass: 'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400',
+    tools: TOOLS.filter((t) => t.category === 'spreadsheet'),
+  },
+  {
+    id: 'document',
+    title: 'Document & Text Tools',
+    subtitle: 'Write, edit, and analyze Markdown and plain text in real time',
+    icon: 'fa-solid fa-file-lines',
+    iconClass: 'bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400',
+    tools: TOOLS.filter((t) => t.category === 'document'),
+  },
+].filter((s) => s.tools.length > 0);
 ---
 
-<section id="tools" class="py-8 sm:py-12 scroll-mt-14">
-  <div class="container space-y-10 sm:space-y-12">
+<section id="tools" class="py-10 sm:py-14 scroll-mt-14">
+  <div class="container space-y-12 sm:space-y-14">
+    {sections.map((section) => (
+      <div id={section.id} class="scroll-mt-20">
+        <div class="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-neutral-200/80 dark:border-neutral-800/80">
+          <div class="flex items-center gap-3">
+            <div class={`w-9 h-9 rounded-xl ${section.iconClass} flex items-center justify-center flex-shrink-0`} aria-hidden="true">
+              <i class={`${section.icon} text-sm`}></i>
+            </div>
+            <div>
+              <h2 class="font-display text-lg sm:text-xl font-bold text-neutral-900 dark:text-white leading-tight">
+                {section.title}
+              </h2>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                {section.subtitle}
+              </p>
+            </div>
+          </div>
 
-    <!-- Image Tools -->
-    <div id="image" class="scroll-mt-20">
-      <div class="pb-3 mb-4 border-b border-neutral-200/80 dark:border-neutral-800/80">
-        <h2 class="font-display text-lg sm:text-xl font-bold text-neutral-900 dark:text-white">
-          Image Tools
-        </h2>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-          Compress, convert, and format photos
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
-        {imageTools.map((tool) => (
-          <ToolCard tool={tool} animate={false} />
-        ))}
-      </div>
-    </div>
-
-    <!-- PDF Tools -->
-    <div id="pdf" class="scroll-mt-20">
-      <div class="pb-3 mb-4 border-b border-neutral-200/80 dark:border-neutral-800/80">
-        <h2 class="font-display text-lg sm:text-xl font-bold text-neutral-900 dark:text-white">
-          PDF Tools
-        </h2>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-          Merge, split, compress, and convert PDF documents
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
-        {pdfTools.map((tool) => (
-          <ToolCard tool={tool} animate={false} />
-        ))}
-      </div>
-    </div>
-
-    <!-- Spreadsheet Tools -->
-    {spreadsheetTools.length > 0 && (
-      <div id="spreadsheet" class="scroll-mt-20">
-        <div class="pb-3 mb-4 border-b border-neutral-200/80 dark:border-neutral-800/80">
-          <h2 class="font-display text-lg sm:text-xl font-bold text-neutral-900 dark:text-white">
-            Spreadsheet Tools
-          </h2>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-            View, edit, track changes, and convert Excel, CSV, TSV & Google Sheets online
-          </p>
+          <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200/70 dark:border-neutral-700/60">
+            {section.tools.length} {section.tools.length === 1 ? 'tool' : 'tools'}
+          </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
-          {spreadsheetTools.map((tool) => (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
+          {section.tools.map((tool) => (
             <ToolCard tool={tool} animate={false} />
           ))}
         </div>
       </div>
-    )}
-
-    <!-- Document & Text Tools -->
-    {documentTools.length > 0 && (
-      <div id="document" class="scroll-mt-20">
-        <div class="pb-3 mb-4 border-b border-neutral-200/80 dark:border-neutral-800/80">
-          <h2 class="font-display text-lg sm:text-xl font-bold text-neutral-900 dark:text-white">
-            Document & Text Tools
-          </h2>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-            Write, edit, and preview Markdown and rich text documents in real-time
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
-          {documentTools.map((tool) => (
-            <ToolCard tool={tool} animate={false} />
-          ))}
-        </div>
-      </div>
-    )}
-
+    ))}
   </div>
 </section>

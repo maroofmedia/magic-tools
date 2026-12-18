@@ -1,6 +1,6 @@
 ---
 /**
- * ToolCard.astro — iLovePDF-inspired clean, vibrant tool card
+ * ToolCard.astro — Clean, modern tool card with FontAwesome icon badge
  */
 import ToolIcon from '@/components/common/ToolIcon.astro';
 import type { ToolConfig } from '@/types/index';
@@ -15,18 +15,21 @@ const { tool } = Astro.props;
 
 <a
   href={`/tools/${tool.slug}`}
-  class="group p-5 rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-neutral-900/90 hover:border-brand-500/80 dark:hover:border-brand-400 hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+  class="group relative p-5 rounded-2xl border border-neutral-200/90 dark:border-neutral-800/90 bg-white dark:bg-neutral-900/90 hover:border-brand-500/70 dark:hover:border-brand-400/70 hover:shadow-lg hover:shadow-brand-500/5 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
 >
   <div>
-    <div class="mb-4">
-      <ToolIcon slug={tool.slug} className="w-12 h-12" />
+    <div class="flex items-start justify-between gap-3 mb-4">
+      <ToolIcon slug={tool.slug} className="w-11 h-11" iconClass="text-lg" />
+      <span class="w-7 h-7 rounded-lg flex items-center justify-center text-neutral-300 dark:text-neutral-600 group-hover:text-brand-600 dark:group-hover:text-brand-400 group-hover:bg-brand-50 dark:group-hover:bg-brand-950/60 transition-all duration-200" aria-hidden="true">
+        <i class="fa-solid fa-arrow-right text-xs -translate-x-0.5 group-hover:translate-x-0 transition-transform duration-200"></i>
+      </span>
     </div>
 
-    <h3 class="font-display font-bold text-base sm:text-lg text-neutral-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+    <h3 class="font-display font-bold text-base text-neutral-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
       {tool.name}
     </h3>
 
-    <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1.5 leading-relaxed font-normal">
+    <p class="text-xs sm:text-[13px] text-neutral-500 dark:text-neutral-400 mt-1.5 leading-relaxed font-normal line-clamp-2">
       {tool.description}
     </p>
   </div>

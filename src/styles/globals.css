@@ -5,6 +5,7 @@
 
 /* ── Google Fonts: Jost (Headings/Display) + Inter (Body/UI) + Geist Mono (Code/Stats) ── */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Jost:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap');
+@import "@fortawesome/fontawesome-free/css/all.min.css";
 
 @import "tailwindcss";
 

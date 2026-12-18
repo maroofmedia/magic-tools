@@ -4,6 +4,7 @@
  */
 import { useState, useEffect, useRef } from 'preact/hooks';
 import { TOOLS } from '@/utils/tools-config';
+import { getToolIconMeta } from '@/utils/tool-icons';
 import { debounce } from '@/utils/helpers';
 import type { ToolConfig } from '@/types/index';
 
@@ -75,11 +76,8 @@ export default function SearchBar() {
     <div class="relative w-full max-w-2xl mx-auto" role="search">
       <div class="relative flex items-center">
         {/* Search icon */}
-        <div class="absolute left-4.5 text-neutral-400 pointer-events-none flex items-center">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
+        <div class="absolute left-4 text-neutral-400 pointer-events-none flex items-center">
+          <i class="fa-solid fa-magnifying-glass text-sm" aria-hidden="true"></i>
         </div>
 
         <input
@@ -109,7 +107,7 @@ export default function SearchBar() {
               aria-label="Clear search query"
               class="w-5 h-5 flex items-center justify-center rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-xs"
             >
-              ✕
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
           ) : (
             <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-neutral-400 dark:text-neutral-500 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700/60 rounded">
@@ -134,7 +132,9 @@ export default function SearchBar() {
               <p class="text-neutral-400">Try searching for "PDF", "image", "compress", or "convert".</p>
             </li>
           ) : (
-            results.map((tool, idx) => (
+            results.map((tool, idx) => {
+              const iconMeta = getToolIconMeta(tool.slug);
+              return (
               <li
                 key={tool.slug}
                 id={`result-${idx}`}
@@ -146,8 +146,8 @@ export default function SearchBar() {
                   href={`/tools/${tool.slug}`}
                   class={`flex items-center gap-3 px-3.5 py-2.5 transition-colors ${activeIdx === idx ? 'bg-brand-50 dark:bg-brand-950/60' : 'hover:bg-neutral-50 dark:hover:bg-neutral-800/60'}`}
                 >
-                  <span class="text-lg flex-shrink-0 w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center" aria-hidden="true">
-                    {tool.icon}
+                  <span class={`flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center ${iconMeta.badgeClass}`} aria-hidden="true">
+                    <i class={`${iconMeta.icon} text-sm`}></i>
                   </span>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5">
@@ -164,13 +164,12 @@ export default function SearchBar() {
                         {ext}
                       </span>
                     ))}
-                    <svg class="w-4 h-4 text-neutral-400 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-neutral-400 ml-1" aria-hidden="true"></i>
                   </div>
                 </a>
               </li>
-            ))
+              );
+            })
           )}
         </ul>
       )}
